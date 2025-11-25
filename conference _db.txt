@@ -1,0 +1,68 @@
+SELECT -- (Retrieve all VIP members and their potential hotel reservations) 
+    v.first_name,
+    v.last_name,
+    r.hotel,
+    r.welcome_rsvp,
+    r.dinner_rsvp
+FROM
+    vips AS v
+LEFT JOIN
+    reservations AS r ON v.member_id = r.member_id;
+    
+    SELECT -- (Retrieve only members who have made a reservation) 
+    v.first_name,
+    v.last_name,
+    r.hotel
+FROM
+    vips AS v
+INNER JOIN
+    reservations AS r ON v.member_id = r.member_id;
+    
+    SELECT --(Find members who RSVP'd "Yes" to dinner and the name of their reserved hotel)
+    v.first_name,
+    v.last_name,
+    h.hotel_name
+FROM
+    vips AS v
+INNER JOIN
+    reservations AS r ON v.member_id = r.member_id
+INNER JOIN
+    hotels AS h ON r.hotel = h.hotel_id
+WHERE
+    r.dinner_rsvp = 1; -- Assuming BIT/BOOLEAN 1 means 'Yes'
+    
+    
+    SELECT--(Find members attending an event named 'Annual Gala')
+    first_name,
+    last_name,
+    member_since
+FROM
+    vips
+WHERE
+    event = (
+        SELECT event_id
+        FROM events
+        WHERE event_name = 'Annual Gala'
+    );
+    
+    SELECT--(Find members who provide feedback to someone with the same last name) User's Choice Query 1: SELF JOIN 
+    v1.first_name AS Member_Name,
+    v2.first_name AS Feedback_Recipient
+FROM
+    vips AS v1
+JOIN
+    vips AS v2 ON v1.provides_feedback_to = v2.member_id
+WHERE
+    v1.last_name = v2.last_name;
+    
+    SELECT--(Count how many members are associated with each event type)User's Choice Query 2: GROUP BY and COUNT
+    e.event_type,
+    COUNT(v.member_id) AS Number_of_Members
+FROM
+    vips AS v
+INNER JOIN
+    events AS e ON v.event = e.event_id
+GROUP BY
+    e.event_type
+ORDER BY
+    Number_of_Members DESC;
